@@ -8,9 +8,12 @@ on:
 # Write on contents and packages, asked for here rather than taken from the organization's default token permissions:
 # the build tags the release and pushes the NuGet package with the workflow's own token, and an organization can default
 # that token to read-only.
+# id-token: write is for the shared build's release-metadata job; GitHub checks it before the run
+# starts, so without it the whole run fails to start.
 permissions:
   contents: write
   packages: write
+  id-token: write
 
 jobs:
   # getVersion creates the tag and release, so it waits for the tests: a failing test means no new
